@@ -306,74 +306,78 @@ struct NoizeeFlagshipFilterWidget : ModuleWidget {
     NoizeeFlagshipFilterWidget(NoizeeFlagshipFilter* module) {
         setModule(module);
         setPanel(APP->window->loadSvg(asset::plugin(pluginInstance, "res/NoizeeFlagshipFilter.svg")));
+        // Panel polish (Nov 29 2026): VCV screw spots (it had none) + NoiZee ToYz lettering; grid centred (x -0.73),
+        // IN/OUT row on the 14 mm step (112.95 -> 112.59), MIX + LEDs clear of the frame bottom (122.9).
+        addStdScrews(this);
+        addNztFooter(this);
 
-        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(11.25, 24)), module, NoizeeFlagshipFilter::CUTOFF_PARAM));
-        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(26.25, 24)), module, NoizeeFlagshipFilter::RES_PARAM));
-        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(41.25, 24)), module, NoizeeFlagshipFilter::MORPH_PARAM));
-        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(56.25, 24)), module, NoizeeFlagshipFilter::DRIVE_PARAM));
+        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(10.52, 24)), module, NoizeeFlagshipFilter::CUTOFF_PARAM));
+        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(25.52, 24)), module, NoizeeFlagshipFilter::RES_PARAM));
+        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(40.52, 24)), module, NoizeeFlagshipFilter::MORPH_PARAM));
+        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(55.52, 24)), module, NoizeeFlagshipFilter::DRIVE_PARAM));
 
-        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(11.25, 54)), module, NoizeeFlagshipFilter::FM_PARAM));
-        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(26.25, 54)), module, NoizeeFlagshipFilter::KEY_PARAM));
-        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(41.25, 54)), module, NoizeeFlagshipFilter::CHAOS_PARAM));
-        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(56.25, 54)), module, NoizeeFlagshipFilter::WIDTH_PARAM));
+        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(10.52, 54)), module, NoizeeFlagshipFilter::FM_PARAM));
+        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(25.52, 54)), module, NoizeeFlagshipFilter::KEY_PARAM));
+        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(40.52, 54)), module, NoizeeFlagshipFilter::CHAOS_PARAM));
+        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(55.52, 54)), module, NoizeeFlagshipFilter::WIDTH_PARAM));
 
-        addParam(createParamCentered<Trimpot>(mm2px(Vec(33.75, 120)), module, NoizeeFlagshipFilter::MIX_PARAM));
+        addParam(createParamCentered<Trimpot>(mm2px(Vec(33.02, 118.6)), module, NoizeeFlagshipFilter::MIX_PARAM));
 
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(11.25, 38)), module, NoizeeFlagshipFilter::CUTOFF_IN));
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(26.25, 38)), module, NoizeeFlagshipFilter::RES_IN));
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(41.25, 38)), module, NoizeeFlagshipFilter::MORPH_IN));
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(56.25, 38)), module, NoizeeFlagshipFilter::DRIVE_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(10.52, 38)), module, NoizeeFlagshipFilter::CUTOFF_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(25.52, 38)), module, NoizeeFlagshipFilter::RES_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(40.52, 38)), module, NoizeeFlagshipFilter::MORPH_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(55.52, 38)), module, NoizeeFlagshipFilter::DRIVE_IN));
 
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(11.25, 68)), module, NoizeeFlagshipFilter::FM_IN));
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(26.25, 68)), module, NoizeeFlagshipFilter::KEY_IN));
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(41.25, 68)), module, NoizeeFlagshipFilter::CHAOS_IN));
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(56.25, 68)), module, NoizeeFlagshipFilter::WIDTH_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(10.52, 68)), module, NoizeeFlagshipFilter::FM_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(25.52, 68)), module, NoizeeFlagshipFilter::KEY_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(40.52, 68)), module, NoizeeFlagshipFilter::CHAOS_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(55.52, 68)), module, NoizeeFlagshipFilter::WIDTH_IN));
 
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(11.25, 84.59)), module, NoizeeFlagshipFilter::MODE_IN));
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(26.25, 84.59)), module, NoizeeFlagshipFilter::PDECAY_IN));
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(41.25, 84.59)), module, NoizeeFlagshipFilter::CRATE_IN));
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(56.25, 84.59)), module, NoizeeFlagshipFilter::PTONE_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(10.52, 84.59)), module, NoizeeFlagshipFilter::MODE_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(25.52, 84.59)), module, NoizeeFlagshipFilter::PDECAY_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(40.52, 84.59)), module, NoizeeFlagshipFilter::CRATE_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(55.52, 84.59)), module, NoizeeFlagshipFilter::PTONE_IN));
 
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(11.25, 98.59)), module, NoizeeFlagshipFilter::OFFSET_IN));
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(26.25, 98.59)), module, NoizeeFlagshipFilter::RBOOST_IN));
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(41.25, 98.59)), module, NoizeeFlagshipFilter::DTONE_IN));
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(56.25, 98.59)), module, NoizeeFlagshipFilter::NWIDTH_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(10.52, 98.59)), module, NoizeeFlagshipFilter::OFFSET_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(25.52, 98.59)), module, NoizeeFlagshipFilter::RBOOST_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(40.52, 98.59)), module, NoizeeFlagshipFilter::DTONE_IN));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(55.52, 98.59)), module, NoizeeFlagshipFilter::NWIDTH_IN));
 
         // Audio I/O row
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(11.25, 112.95)), module, NoizeeFlagshipFilter::IN_L));
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(26.25, 112.95)), module, NoizeeFlagshipFilter::IN_R));
-        addOutput(createOutputCentered<BlackJack>(mm2px(Vec(41.25, 112.95)), module, NoizeeFlagshipFilter::AUDIO_L_OUT));
-        addOutput(createOutputCentered<BlackJack>(mm2px(Vec(56.25, 112.95)), module, NoizeeFlagshipFilter::AUDIO_R_OUT));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(10.52, 112.59)), module, NoizeeFlagshipFilter::IN_L));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(25.52, 112.59)), module, NoizeeFlagshipFilter::IN_R));
+        addOutput(createOutputCentered<BlackJack>(mm2px(Vec(40.52, 112.59)), module, NoizeeFlagshipFilter::AUDIO_L_OUT));
+        addOutput(createOutputCentered<BlackJack>(mm2px(Vec(55.52, 112.59)), module, NoizeeFlagshipFilter::AUDIO_R_OUT));
 
         // === LEDS ===
 
         // Top LEDs (Small, WIDTH-style)
-        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(11.25, 31)), module, NoizeeFlagshipFilter::CUTOFF_LED_RED));
-        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(26.25, 31)), module, NoizeeFlagshipFilter::RES_LED_RED));
-        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(41.25, 31)), module, NoizeeFlagshipFilter::MORPH_LED_RED));
-        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(56.25, 31)), module, NoizeeFlagshipFilter::DRIVE_LED_RED));
+        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(10.52, 31)), module, NoizeeFlagshipFilter::CUTOFF_LED_RED));
+        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(25.52, 31)), module, NoizeeFlagshipFilter::RES_LED_RED));
+        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(40.52, 31)), module, NoizeeFlagshipFilter::MORPH_LED_RED));
+        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(55.52, 31)), module, NoizeeFlagshipFilter::DRIVE_LED_RED));
 
-        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(11.25, 61)), module, NoizeeFlagshipFilter::FM_LED_RED));
-        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(26.25, 61)), module, NoizeeFlagshipFilter::KEY_LED_RED));
-        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(41.25, 61)), module, NoizeeFlagshipFilter::CHAOS_LED_RED));
-        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(56.25, 61)), module, NoizeeFlagshipFilter::WIDTH_LED_RED));
+        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(10.52, 61)), module, NoizeeFlagshipFilter::FM_LED_RED));
+        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(25.52, 61)), module, NoizeeFlagshipFilter::KEY_LED_RED));
+        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(40.52, 61)), module, NoizeeFlagshipFilter::CHAOS_LED_RED));
+        addChild(createLightCentered<SmallLight<RedGreenBlueLight>>(mm2px(Vec(55.52, 61)), module, NoizeeFlagshipFilter::WIDTH_LED_RED));
 
         // Middle CV LEDs (Tiny, 2 mm below jacks)
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(11.25, 90)), module, NoizeeFlagshipFilter::MODE_LED_RED));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(26.25, 90)), module, NoizeeFlagshipFilter::PDECAY_LED_RED));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(41.25, 90)), module, NoizeeFlagshipFilter::CRATE_LED_RED));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(56.25, 90)), module, NoizeeFlagshipFilter::PTONE_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(10.52, 90)), module, NoizeeFlagshipFilter::MODE_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(25.52, 90)), module, NoizeeFlagshipFilter::PDECAY_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(40.52, 90)), module, NoizeeFlagshipFilter::CRATE_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(55.52, 90)), module, NoizeeFlagshipFilter::PTONE_LED_RED));
 
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(11.25, 104)), module, NoizeeFlagshipFilter::OFFSET_LED_RED));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(26.25, 104)), module, NoizeeFlagshipFilter::RBOOST_LED_RED));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(41.25, 104)), module, NoizeeFlagshipFilter::DTONE_LED_RED));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(56.25, 104)), module, NoizeeFlagshipFilter::NWIDTH_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(10.52, 104)), module, NoizeeFlagshipFilter::OFFSET_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(25.52, 104)), module, NoizeeFlagshipFilter::RBOOST_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(40.52, 104)), module, NoizeeFlagshipFilter::DTONE_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(55.52, 104)), module, NoizeeFlagshipFilter::NWIDTH_LED_RED));
 
         // Bottom audio LEDs (Tiny, under audio jacks)
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(11.25, 119)), module, NoizeeFlagshipFilter::IN_L_LED_RED));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(26.25, 119)), module, NoizeeFlagshipFilter::IN_R_LED_RED));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(41.25, 119)), module, NoizeeFlagshipFilter::OUT_L_LED_RED));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(56.25, 119)), module, NoizeeFlagshipFilter::OUT_R_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(10.52, 118)), module, NoizeeFlagshipFilter::IN_L_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(25.52, 118)), module, NoizeeFlagshipFilter::IN_R_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(40.52, 118)), module, NoizeeFlagshipFilter::OUT_L_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(55.52, 118)), module, NoizeeFlagshipFilter::OUT_R_LED_RED));
     }
 };
 
