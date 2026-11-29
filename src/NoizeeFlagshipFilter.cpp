@@ -310,6 +310,7 @@ struct NoizeeFlagshipFilterWidget : ModuleWidget {
         // IN/OUT row on the 14 mm step (112.95 -> 112.59), MIX + LEDs clear of the frame bottom (122.9).
         addStdScrews(this);
         addNztFooter(this);
+        addOutPlate(this, 38.0f, 104.8f, 58.0f, 119.5f);   // output plate: audio outs OUT L / OUT R (Nov 29 2026)
 
         addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(10.52, 24)), module, NoizeeFlagshipFilter::CUTOFF_PARAM));
         addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(25.52, 24)), module, NoizeeFlagshipFilter::RES_PARAM));
@@ -344,10 +345,10 @@ struct NoizeeFlagshipFilterWidget : ModuleWidget {
         addInput(createInputCentered<BlackJack>(mm2px(Vec(55.52, 98.59)), module, NoizeeFlagshipFilter::NWIDTH_IN));
 
         // Audio I/O row
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(10.52, 112.59)), module, NoizeeFlagshipFilter::IN_L));
-        addInput(createInputCentered<BlackJack>(mm2px(Vec(25.52, 112.59)), module, NoizeeFlagshipFilter::IN_R));
-        addOutput(createOutputCentered<BlackJack>(mm2px(Vec(40.52, 112.59)), module, NoizeeFlagshipFilter::AUDIO_L_OUT));
-        addOutput(createOutputCentered<BlackJack>(mm2px(Vec(55.52, 112.59)), module, NoizeeFlagshipFilter::AUDIO_R_OUT));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(13.02, 112.59)), module, NoizeeFlagshipFilter::IN_L));
+        addInput(createInputCentered<BlackJack>(mm2px(Vec(23.02, 112.59)), module, NoizeeFlagshipFilter::IN_R));
+        addOutput(createOutputCentered<BlackJack>(mm2px(Vec(43.02, 112.59)), module, NoizeeFlagshipFilter::AUDIO_L_OUT));
+        addOutput(createOutputCentered<BlackJack>(mm2px(Vec(53.02, 112.59)), module, NoizeeFlagshipFilter::AUDIO_R_OUT));
 
         // === LEDS ===
 
@@ -374,10 +375,10 @@ struct NoizeeFlagshipFilterWidget : ModuleWidget {
         addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(55.52, 104)), module, NoizeeFlagshipFilter::NWIDTH_LED_RED));
 
         // Bottom audio LEDs (Tiny, under audio jacks)
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(10.52, 118)), module, NoizeeFlagshipFilter::IN_L_LED_RED));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(25.52, 118)), module, NoizeeFlagshipFilter::IN_R_LED_RED));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(40.52, 118)), module, NoizeeFlagshipFilter::OUT_L_LED_RED));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(55.52, 118)), module, NoizeeFlagshipFilter::OUT_R_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(13.02, 118)), module, NoizeeFlagshipFilter::IN_L_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(23.02, 118)), module, NoizeeFlagshipFilter::IN_R_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(43.02, 118)), module, NoizeeFlagshipFilter::OUT_L_LED_RED));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(53.02, 118)), module, NoizeeFlagshipFilter::OUT_R_LED_RED));
     }
 };
 
